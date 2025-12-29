@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    background-color: rgb(24, 24, 24);
+}
+
+section{
+    min-height: 100vh;
+}
+
+.container{
+    width: 80%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.header{
+    padding-top: 50px;
+    text-align: center;
+}
+
+.header h1{
+    font-size: 65px;
+    background: linear-gradient(to right, #4285f4, #d9657d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 40px;
+}
+
+.header h2{
+    font-size: 40px;
+    color: #e3e3e3;
+}
+
+.header p{
+    color: #a6a6a6;
+    font-size: 22px;
+}
+
+.chat_list{
+    margin-top: 60px;
+    padding-bottom: 140px;
+}
+
+.message{
+    margin-bottom: 30px;
+}
+
+.message_content{
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.message_content img{
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+}
+
+.message_content .text{
+    color: #e3e3e3;
+    white-space: pre-wrap;
+}
+
+/* زر النسخ */
+.copy_btn{
+    margin-left: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    color: #555;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.message:hover .copy_btn{
+    opacity: 1;
+    color: #e3e3e3;
+}
+
+/* Loading */
+.loading_indicoator{
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.message.loading .loading_indicoator{
+    display: flex;
+}
+
+.loading_bar{
+    height: 10px;
+    background: linear-gradient(to right, #4285f4, #242424, #4285f4);
+    background-size: 800px 100%;
+    animation: loading 2s infinite linear;
+}
+
+@keyframes loading{
+    from{background-position: -800px;}
+    to{background-position: 800px;}
+}
+
+/* Input */
+.typing_form{
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    background: #242424;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input_wrapper{
+    width: 80%;
+    max-width: 1000px;
+    position: relative;
+}
+
+.typing_input{
+    width: 100%;
+    padding: 18px 55px 18px 25px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    background: #383838;
+    color: #e3e3e3;
+}
+
+.input_wrapper button{
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: #e3e3e3;
+    cursor: pointer;
+}
